@@ -1,38 +1,24 @@
 # Master's Thesis - Satellite Imagery for "Blue Carbon"
 
-## 🌍 Overview
+## Overview
 
 This repository contains my final year internship thesis on satellite imagery for blue carbon, focusing on mangrove detection and carbon stock estimation. The thesis is available in both French and English versions.
 
 ---
 
-## 📁 Repository Structure
 
-```
-Mémoire_de_Stage/
-├── README.md (this file)
-├── .gitignore
-├── fr/          # French version - Contains the PDF of the thesis in French
-│   ├── texte.pdf (complete thesis in French)
-│   ├── fiche_resume.pdf (summary sheet in French)
-│   └── *.tex (LaTeX source files)
-└── en/          # English version - Contains the PDF of the thesis in English
-    ├── text.pdf (complete thesis in English)
-    └── *.tex (LaTeX source files)
-```
-
-**Note:** The `fr/` folder contains the thesis PDF in **French**, while the `en/` folder contains the thesis PDF in **English**. LaTeX source files and images are excluded from Git tracking via `.gitignore`.
+**Note:** The `fr/` folder contains the thesis PDF in **French**, while the `en/` folder contains the thesis PDF in **English**.
 
 ---
 
-## 🎓 Author
+## Author
 **Alexandre GARS**  
 CentraleSupélec - Department of Design and System Sciences  
 Academic Year: 2024-2025
 
 ---
 
-## 🔬 Research Context
+## Research Context
 
 ### Research Laboratories
 - **SONDRA** (CentraleSupélec ONERA NUS DSO Research Alliance), Orsay, France
@@ -44,11 +30,11 @@ Academic Year: 2024-2025
 - Prof. Régis Guinvarc'h (SONDRA)
 - Dr. Michaël Dell'Aiera (NUS)
 - Dr. Koenraad Mouthaan (NUS)
-- Dr. Afreen Siddiqi (MIT - Systems expert)
+- Dr. Afreen Siddiqi (MIT)
 
 ---
 
-## 📊 Research Topic
+## Research Topic
 
 ### Main Question
 How can space technologies and artificial intelligence, coupled with environmental sciences, enable us to study key issues related to coastal ecosystems, particularly mangroves: estimating their carbon stocks and mapping them precisely?
@@ -67,7 +53,7 @@ Mangroves constitute exceptional ecosystems:
 
 ---
 
-## 🚀 Technologies & Methods
+## Technologies & Methods
 
 ### Satellite Imagery
 - **Sentinel-1** (SAR radar) - All-weather, day/night imaging with canopy penetration
@@ -92,24 +78,14 @@ Mangroves constitute exceptional ecosystems:
 
 ---
 
-## 📄 Available Documents
 
-### French Version (fr/)
-- **texte.pdf** - Complete thesis in French
-- **fiche_resume.pdf** - Summary sheet in French
+## Keywords
 
-### English Version (en/)
-- **text.pdf** - Complete thesis in English (translation of the French version)
+Blue Carbon, Mangroves, Satellite Imagery, Remote Sensing, Artificial Intelligence, Deep Learning, Carbon Sequestration, Coastal Ecosystems, Sentinel-1, Sentinel-2, Climate Change, Environmental Sciences
 
 ---
 
-## 🔑 Keywords
-
-Blue Carbon • Mangroves • Satellite Imagery • Remote Sensing • Artificial Intelligence • Deep Learning • Carbon Sequestration • Coastal Ecosystems • Sentinel-1 • Sentinel-2 • Climate Change • Environmental Sciences
-
----
-
-## 📈 Key Contributions
+## Key Contributions
 
 1. **Mangrove Mapping** - Developed deep learning models using AlphaEarth embeddings to refine Global Mangrove Watch Project labels
 2. **Literature Review** - Comprehensive analysis of carbon stock estimation methods in mangroves
@@ -118,63 +94,20 @@ Blue Carbon • Mangroves • Satellite Imagery • Remote Sensing • Artificia
 
 ---
 
-## 📖 Publication Target
+## Abstract
 
-**IGARSS Conference** (International Geoscience and Remote Sensing Symposium)  
-Washington D.C., August 2026  
-Submission deadline: January 2026
+Vegetated coastal ecosystems occupy only about 0.2% of the ocean surface but contribute to nearly 50% of organic carbon burial in marine sediments. Mangroves, covering approximately 0.1% of Earth's land surface, demonstrate carbon sequestration rates 4 to 10 times higher than most terrestrial forests. However, these ecosystems present significant analytical challenges due to their dense foliage canopy, incomplete and sometimes outdated detection model data, complex dynamics influenced by deforestation and tidal variations, and poor accessibility during high tides.
+
+This thesis explores how space technologies and artificial intelligence, coupled with environmental sciences, enable the study of key issues related to coastal ecosystems, particularly mangroves: carbon stock estimation and precise mapping. The research was conducted at SONDRA laboratory (CentraleSupélec ONERA NUS DSO Research Alliance) in Orsay and at the National University of Singapore (NUS), leveraging expertise in satellite imagery and artificial intelligence.
+
+The methodology combines multi-source satellite imagery (Sentinel-1 SAR radar, Sentinel-2 optical, and high-resolution Teleos-2 and DS-EO data) with advanced AI techniques, particularly foundational models like AlphaEarth from Google DeepMind. This model transforms satellite images into 64-dimensional vector embeddings, enabling each terrestrial pixel to be represented in a common vector space for various geospatial tasks. Deep learning models utilizing vision transformers with attention mechanisms were developed to refine Global Mangrove Watch Project labels, alongside traditional machine learning approaches (Random Forest, XGBoost) for comparison.
+
+The case study focused on Pulau Ubin, Singapore, chosen for its diverse coastal ecosystems and accessibility for field validation. Key contributions include the development of novel deep learning models for mangrove mapping using AlphaEarth embeddings, a comprehensive literature review of carbon stock estimation methods in mangroves, an innovative methodology combining foundational models with spectral indices for improved classification, and a framework for quantifying uncertainties in carbon stock estimation essential for blue carbon credit verification.
+
+The research addresses critical technical challenges including satellite imagery limitations for soil carbon stock estimation through dense canopies, incomplete and outdated data in detection models, complex ecosystem dynamics requiring temporal analysis, and accessibility constraints during tidal variations. The work establishes solid foundations for mangrove mapping and carbon stock estimation, while identifying remaining technical, technological, and scientific challenges requiring interdisciplinary collaboration between scientists, engineers, policymakers, and local communities to achieve effective global-scale mangrove monitoring for biodiversity conservation, climate change mitigation, and sustainable coastal resource management.
 
 ---
 
 *This work is part of a research approach aimed at improving our understanding and ability to map and assess mangrove carbon stocks, which are key ecosystems in the fight against climate change.*
 
-## Résumé du sujet
 
-### Problématique principale
-Comment les technologies spatiales et d'intelligence artificielle couplées aux sciences environnementales permettent-elles d'étudier les enjeux clés liés aux écosystèmes côtiers et particulièrement les mangroves : l'estimation de leurs stocks de carbone et leur cartographie précise ?
-
-### Contexte scientifique
-Les mangroves constituent des écosystèmes exceptionnels :
-- **Séquestration de carbone** : elles ont un taux de séquestration de carbone 4 à 10 fois supérieur à la plupart des forêts terrestres
-- **Impact disproportionné** : bien qu'elles ne couvrent que ~0,1% de la surface terrestre mondiale, elles jouent un rôle majeur dans l'enfouissement du carbone organique
-- **Écosystèmes fragiles** : difficiles à analyser en raison de leur densité de feuillage, leur accessibilité limitée et les variations dues aux marées
-
-### Défis techniques abordés
-1. **Limitations de l'imagerie satellitaire** : la densité du feuillage complique l'estimation des stocks de carbone du sol
-2. **Données incomplètes** : les modèles de détection s'appuient sur des données parfois obsolètes
-3. **Dynamiques complexes** : prise en compte des défrichages, marées et autres variations temporelles
-4. **Accessibilité** : mangroves peu accessibles et indétectables en cas de haute marée avec l'imagerie optique classique
-
-### Technologies et méthodes utilisées
-- **Imagerie satellitaire** : utilisation notamment de Sentinel-1 (radar) capable de fournir des images par tous les temps, de jour comme de nuit
-- **Intelligence artificielle** : exploitation de modèles fondationnels qui regroupent et compactent des milliers de données satellitaires
-- **Approche multispectrale** : combinaison d'images satellitaires optiques, radar et lidar
-
-## Contenu des chapitres
-
-Le mémoire est structuré autour de plusieurs axes :
-1. **Chapitre 1** : Présentation du cadre de travail et définition du sujet
-2. **Autres chapitres** : Analyses approfondies des problématiques liées aux mangroves, méthodologies développées et résultats obtenus
-3. **Conclusion** : Synthèse des apports du travail et perspectives
-
-## Mots-clés
-- Carbone bleu
-- Mangroves
-- Imagerie satellitaire
-- Sentinel-1
-- Intelligence artificielle
-- Écosystèmes côtiers
-- Séquestration de carbone
-- Télédétection
-
-## Fichiers disponibles
-- `texte.pdf` : Mémoire complet
-- `fiche_resume.pdf` : Fiche résumé du stage
-
----
-
-*Ce travail s'inscrit dans une démarche de recherche visant à améliorer notre compréhension et notre capacité à cartographier et évaluer les stocks de carbone des mangroves, écosystèmes clés dans la lutte contre le changement climatique.*
-
----
-
-*Ce mémoire est disponible en version française et anglaise. Pour les versions traduites, voir le README.md.*
