@@ -1,0 +1,94 @@
+# Fichiers auxiliaires LaTeX
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+.*.lb
+
+# Fichiers de bibliographie
+*.bbl
+*.bcf
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+
+# Fichiers de compilation
+*.dvi
+*.xdv
+*-converted-to.*
+
+# Fichiers Synctex
+*.synctex
+*.synctex(busy)
+*.synctex.gz
+*.synctex.gz(busy)
+*.pdfsync
+
+# Latexmk
+*.fdb_latexmk
+
+# Minted
+_minted*
+*.pyg
+*.data.minted
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Hyperref
+*.brf
+
+# Knitr
+*-concordance.tex
+
+# Todo notes
+*.tdo
+
+# Xindy
+*.xdy
+
+# Glossaries
+*.acn
+*.acr
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.lzo
+*.lzs
+
+# Nomenclature
+*.nlg
+*.nlo
+*.nls
+
+# Fichiers système Windows
+desktop.ini
+Thumbs.db
+*.lnk
+
+# Fichiers système macOS
+.DS_Store
+
+# Fichiers temporaires de l'éditeur
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Garder uniquement :
+# - Les fichiers source .tex
+# - Les fichiers .bib
+# - Le dossier images/
+# - Le PDF final texte.pdf (non ignoré)
