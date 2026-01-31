@@ -87,8 +87,18 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Images et screenshots
+fr/images/
+en/images/
+images/
+Screenshots/
+
+# Fichiers sources LaTeX
+fr/*.tex
+fr/*.bib
+en/*.tex
+en/*.bib
+
 # Garder uniquement :
-# - Les fichiers source .tex
-# - Les fichiers .bib
-# - Le dossier images/
-# - Le PDF final texte.pdf (non ignoré)
+# - Les fichiers PDF finaux (fr/texte.pdf, fr/fiche_resume.pdf, en/text.pdf, en/summary.pdf)
+# - Les README.md (racine, fr/, en/)
