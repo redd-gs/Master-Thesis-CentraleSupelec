@@ -1,0 +1,243 @@
+\documentclass[tikz,margin=3mm]{standalone}
+\usepackage{graphicx}
+\graphicspath{{Figures/PDF/}{Figures/PNG/}{Figures/}}
+\usetikzlibrary{positioning, arrows.meta, calc}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+
+% ---- Colours matching the original ViT paper figure ----
+\definecolor{patchA}{HTML}{E8A0BF}
+\definecolor{patchB}{HTML}{D4A0E8}
+\definecolor{patchC}{HTML}{A0C4E8}
+\definecolor{patchD}{HTML}{A0E8C4}
+\definecolor{patchE}{HTML}{E8E0A0}
+\definecolor{patchF}{HTML}{E8B8A0}
+\definecolor{patchG}{HTML}{C8E8A0}
+\definecolor{patchH}{HTML}{A0D8E8}
+\definecolor{patchI}{HTML}{E8A0A0}
+\definecolor{posemb}{HTML}{C490D1}
+\definecolor{transcol}{HTML}{EDEDED}
+\definecolor{normcol}{HTML}{F9C784}
+\definecolor{msacol}{HTML}{F4A8A8}
+\definecolor{mlpcol}{HTML}{92B4E0}
+\definecolor{addcol}{HTML}{E6E6E6}
+\definecolor{mlpheadcol}{HTML}{A0D8A0}
+\definecolor{arrowcol}{HTML}{444444}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  >={Latex[length=1.8mm]},
+  arr/.style={->, line width=0.5pt, color=arrowcol},
+  darr/.style={->, line width=0.5pt, color=arrowcol, dashed},
+  sbox/.style={draw, rounded corners=1.5pt, minimum height=5.5mm,
+               line width=0.4pt, font=\sffamily\tiny, align=center, inner sep=2pt},
+]
+
+% =====================================================================
+%  COL 1 — Input image
+% =====================================================================
+\node[draw, line width=0.5pt, inner sep=1.5pt, rounded corners=1pt]
+  (img) at (0,0) {\includegraphics[width=18mm]{mangroves_sentinel_1.png}};
+
+% 3×3 grid overlay
+\draw[white, line width=0.4pt, opacity=0.7]
+  ($(img.south west)+(1.5pt,1.5pt)$) grid[step=5.7mm]
+  ($(img.north east)+(-1.5pt,-1.5pt)$);
+
+% =====================================================================
+%  COL 2 — Flattened patches  (9 narrow coloured strips, COMPACT)
+% =====================================================================
+% strips: width 1.2mm, stepping 1.6mm → total 9×1.6=14.4mm
+\coordinate (sbase) at ($(img.east)+(5mm, -3mm)$);
+
+\foreach \col [count=\ci from 0] in
+  {patchA,patchB,patchC,patchD,patchE,patchF,patchG,patchH,patchI}{
+  \pgfmathsetmacro{\xo}{\ci*1.6}
+  \node[draw, fill=\col, minimum width=1.2mm, minimum height=6mm,
+        inner sep=0pt, line width=0.25pt, anchor=south west]
+    (s\ci) at ($(sbase)+(\xo mm, 0)$) {};
+}
+
+% Arrow image → strips
+\draw[arr] (img.east) -- (s0.west);
+
+% =====================================================================
+%  COL 3 — Patch + Position Embeddings (two small rows)
+% =====================================================================
+\def\es{2.4mm}   % embedding square size
+\def\eg{0.1mm}   % gap between squares
+
+% base: right of last strip, vertically centred with strips
+\coordinate (ebase) at ($(s8.east)+(4mm, 3mm)$);
+
+% --- Patch embedding row (bottom) ---
+\node[draw, fill=patchA!40, minimum size=\es, inner sep=0pt,
+      line width=0.3pt, font=\sffamily\tiny] (e0) at (ebase) {$\bigstar$};
+
+\foreach \ci in {1,...,9}{
+  \pgfmathsetmacro{\xo}{\ci*(\es+\eg)}
+  \node[draw, fill=patchA!15, minimum size=\es, inner sep=0pt,
+        line width=0.3pt, font=\sffamily\tiny]
+    (e\ci) at ($(e0)+(\xo mm, 0)$) {\ci};
+}
+
+% label below class token
+\node[font=\sffamily\tiny, text=patchA!70!black, anchor=north, align=center,
+      inner sep=0pt]
+  at ($(e0.south)+(0,-0.8mm)$) {\tiny class};
+
+% --- Position embedding row (above, tight) ---
+\foreach \ci in {0,...,9}{
+  \node[draw, fill=posemb!50, minimum size=\es, inner sep=0pt,
+        line width=0.3pt, font=\sffamily\tiny, above=1.5mm of e\ci]
+    (p\ci) {\ci};
+}
+
+% + signs
+\foreach \ci in {0,...,9}{
+  \node[font=\sffamily\tiny, inner sep=0pt]
+    at ($(e\ci)!0.5!(p\ci)$) {\tiny$+$};
+}
+
+% Mini labels
+\node[font=\sffamily\tiny, anchor=north, inner sep=0pt]
+  at ($(e5.south)+(0,-0.5mm)$) {Patch Embeddings};
+\node[font=\sffamily\tiny, anchor=south, inner sep=0pt]
+  at ($(p5.north)+(0,0.5mm)$) {Position Embeddings};
+
+% Arrow strips → embeddings
+\draw[arr] (s8.east) -- (e0.west);
+
+% Bottom label: Linear Projection of Flattened Patches
+\node[font=\sffamily\scriptsize, anchor=north, align=center]
+  at ($(s4.south)+(11mm,-2mm)$) {Linear Projection of Flattened Patches};
+
+% =====================================================================
+%  COL 4 — Transformer Encoder
+% =====================================================================
+\coordinate (txleft) at ($(p9.east)+(4mm, 0)$);
+
+% Outer grey box — sized to snugly fit contents
+\node[draw, fill=transcol, rounded corners=3pt,
+      minimum width=22mm, minimum height=52mm, line width=0.6pt,
+      anchor=west] (txbox) at ($(txleft)+(0,2mm)$) {};
+
+\node[font=\sffamily\tiny\bfseries, anchor=north, inner sep=0pt]
+  at ($(txbox.north)+(0,-1.5mm)$) {Transformer Encoder};
+
+% Inner layers (bottom → top)
+\node[sbox, fill=normcol!70, minimum width=17mm, anchor=south]
+  (n1) at ($(txbox.south)+(0,4mm)$) {Norm};
+
+\node[sbox, fill=msacol!60, minimum width=17mm,
+      minimum height=6mm, above=3mm of n1]
+  (msa) {Multi-Head Attn};
+
+\node[draw, circle, fill=addcol, inner sep=0pt, minimum size=3.2mm,
+      line width=0.3pt, font=\sffamily\tiny, above=3mm of msa] (a1) {$+$};
+
+\node[sbox, fill=normcol!70, minimum width=17mm, above=3mm of a1]
+  (n2) {Norm};
+
+\node[sbox, fill=mlpcol!60, minimum width=17mm,
+      minimum height=6mm, above=3mm of n2]
+  (mlpb) {MLP};
+
+\node[draw, circle, fill=addcol, inner sep=0pt, minimum size=3.2mm,
+      line width=0.3pt, font=\sffamily\tiny, above=3mm of mlpb] (a2) {$+$};
+
+% ×L label
+\node[font=\sffamily\tiny\bfseries, text=gray!60!black, anchor=south east]
+  at ($(txbox.south east)+(-1mm,1mm)$) {$\times L$};
+
+% internal arrows
+\draw[arr] (n1.north) -- (msa.south);
+\draw[arr] (msa.north) -- (a1.south);
+\draw[arr] (a1.north) -- (n2.south);
+\draw[arr] (n2.north) -- (mlpb.south);
+\draw[arr] (mlpb.north) -- (a2.south);
+
+% skip connections (left side, inside the grey box)
+\draw[arr, rounded corners=2pt]
+  (n1.west) -- +(-2mm,0) |- (a1.west);
+\draw[arr, rounded corners=2pt]
+  (n2.west) -- +(-2mm,0) |- (a2.west);
+
+% Arrow embeddings → transformer
+\draw[arr] (p9.east) -- (txbox.west);
+
+% =====================================================================
+%  COL 5 — MLP Head + Classification
+% =====================================================================
+\node[draw, fill=mlpheadcol!60, rounded corners=2pt,
+      minimum width=13mm, minimum height=6mm, line width=0.5pt,
+      font=\sffamily\tiny\bfseries, right=4mm of txbox]
+  (mlph) {MLP Head};
+
+\draw[arr] (txbox.east) -- (mlph.west);
+
+% Output classes
+\node[draw, rounded corners=2pt, fill=mlpheadcol!25,
+      text width=21mm, line width=0.5pt, right=4mm of mlph,
+      align=center, inner sep=3pt, font=\sffamily\tiny]
+  (out) {%
+    \textbf{\scriptsize Mangrove Cover}\\[1.5pt]
+    0\,\% {\tiny(no mangrove)}\\[0.5pt]
+    1\,--\,20\,\%\\[0.5pt]
+    21\,--\,40\,\%\\[0.5pt]
+    41\,--\,60\,\%\\[0.5pt]
+    61\,--\,80\,\%\\[0.5pt]
+    81\,--\,100\,\%};
+
+\draw[arr] (mlph.east) -- (out.west);
+
+% =====================================================================
+%  SELF-ATTENTION DETAIL  (below transformer)
+% =====================================================================
+\node[draw, dashed, rounded corners=3pt, fill=white,
+      minimum width=30mm, minimum height=34mm,
+      line width=0.4pt, inner sep=2pt,
+      below=6mm of txbox]
+  (sa) {};
+
+\node[font=\sffamily\tiny\bfseries, anchor=north, inner sep=0pt]
+  at ($(sa.north)+(0,-1.5mm)$) {Self-Attention Detail};
+
+% Q, K, V — centred
+\node[sbox, fill=msacol!35, minimum width=7mm, minimum height=5mm,
+      font=\sffamily\tiny\bfseries]
+  (K) at ($(sa.north)+(0,-9mm)$) {K};
+\node[sbox, fill=msacol!35, minimum width=7mm, minimum height=5mm,
+      font=\sffamily\tiny\bfseries, left=1mm of K] (Q) {Q};
+\node[sbox, fill=msacol!35, minimum width=7mm, minimum height=5mm,
+      font=\sffamily\tiny\bfseries, right=1mm of K] (V) {V};
+
+% Boxes below (centred under K)
+\node[sbox, fill=yellow!20, minimum width=16mm, minimum height=5mm,
+      font=\sffamily\tiny, below=3mm of K] (mm) {$QK^T\!/\!\sqrt{d_k}$};
+
+\node[sbox, fill=orange!20, minimum width=16mm, minimum height=5mm,
+      font=\sffamily\tiny, below=2mm of mm] (sm) {Softmax};
+
+\node[sbox, fill=mlpcol!30, minimum width=16mm, minimum height=5mm,
+      font=\sffamily\tiny, below=2mm of sm] (wt) {Attn $\times$ V};
+
+% --- Arrows: Q→mm left, K→mm centre, V→wt OUTSIDE right ---
+% Q: go left then down to mm's left side
+\draw[arr, line width=0.35pt]
+  (Q.west) -- +(-2mm,0) |- (mm.west);
+% K: straight down
+\draw[arr, line width=0.35pt] (K.south) -- (mm.north);
+% mm→sm→wt vertical chain
+\draw[arr, line width=0.35pt] (mm.south) -- (sm.north);
+\draw[arr, line width=0.35pt] (sm.south) -- (wt.north);
+% V: go RIGHT outside all boxes, then down, then left into wt
+\draw[arr, line width=0.35pt]
+  (V.east) -- +(2.5mm,0) |- (wt.east);
+
+% Dashed link Transformer Encoder → Self-Attention Detail (straight down)
+\draw[darr] (txbox.south) -- (sa.north);
+
+\end{tikzpicture}
+\end{document}

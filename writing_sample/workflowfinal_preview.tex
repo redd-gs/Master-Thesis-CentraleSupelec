@@ -1,0 +1,69 @@
+\documentclass[tikz,margin=4mm]{standalone}
+\usepackage{graphicx}
+\graphicspath{{Figures/PDF/}{Figures/PNG/}{Figures/}}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  node distance=8mm and 12mm,
+  >={Latex[length=2.2mm]},
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=5pt, line width=0.6pt},
+  img/.style={draw, rounded corners=2pt, inner sep=2pt, line width=0.6pt},
+  arrow/.style={->, line width=0.6pt},
+  note/.style={align=left, inner sep=0pt}
+]
+
+% --- Top input image (absolute widths, not \textwidth)
+\node[img] (map) {\includegraphics[width=5cm, trim=0 60 0 60, clip]{gmw_global.png}};
+\node[note, above=2mm of map] {\small Input data};
+
+% --- Main pipeline nodes (left-to-right)
+\node[box, below=10mm of map, text width=5cm] (labels)
+{\textbf{Label extraction \& patch sampling}\\[2pt]
+\scriptsize Extract labels and generate patches centered on mangrove pixels.};
+
+\node[box, right=10mm of labels, text width=5cm] (aef)
+{\textbf{AEF feature extraction}\\[2pt]
+\scriptsize Extract 64-channel AlphaEarth embeddings for each patch.};
+
+% Tensor
+\node[box, right=10mm of aef, text width=3.8cm] (tensor)
+{\textbf{Patch tensor}\\
+244$\times$244 pixels\\
+$\times$ 64 channels};
+
+% ViT block (trapezoid)
+\node[draw, trapezium, trapezium left angle=70, trapezium right angle=110,
+      minimum height=18mm, minimum width=22mm, align=center, line width=0.6pt,
+      right=10mm of tensor] (vit)
+{\textbf{ViT}\\\small (Vision Transformer)};
+
+% Output bins
+\node[box, right=10mm of vit, text width=3cm] (bins)
+{\textbf{Mangrove cover class}\\
+0\%\\
+1--20\%\\
+21--40\%\\
+41--60\%\\
+61--80\%\\
+81--100\%};
+
+% --- Arrows (main flow)
+\draw[arrow] (map) -- (labels);
+\draw[arrow] (labels) -- (aef);
+\draw[arrow] (aef) -- (tensor);
+\draw[arrow] (tensor) -- (vit);
+\draw[arrow] (vit) -- (bins);
+
+% --- Grad-CAM branch (below tensor+vit area, no overlap with bins)
+\node[img, below=12mm of tensor.south east, anchor=north] (gradcam)
+{\includegraphics[width=6cm]{gradcamdog.jpg}};
+\node[note, right=5mm of gradcam] (gtext)
+{\small Identify the most influential regions\\
+\small used by the ViT with Grad-CAM.};
+
+\draw[arrow] (vit.south) |- (gradcam.north);
+
+\end{tikzpicture}
+\end{document}
